@@ -12,6 +12,6 @@
     "word-bank:check": "node tools/word-bank/build-production-word-bank.mjs --check"
   },
   "devDependencies": {
-    "playwright": "^1.60.0"
+    "playwright": "^1.65.1"
   }
 }

@@ -283,10 +283,11 @@ Every successful **Save & Next** persists valid progress to the working tree, an
 partial progress may be committed externally at any time. Completing or recompleting a
 tranche creates a required local Git checkpoint for that tranche file and the matching
 register-index state. **Start next tranche** remains unavailable until those exact files
-are committed on the current branch. The workbench may read and display their Git state
-but cannot stage or commit them, and unrelated working-tree changes do not affect this
-gate. A commit checkpoint does not imply push, pull request, shard publication, or
-deployment.
+are committed on the current branch. The writable workbench creates these checkpoints
+using only the completed tranche, planned queue files and matching Register index.
+It preserves unrelated staged and unstaged changes. These exact-path local checkpoints
+are also used when preparing the remaining catalogue before final allowlist approval.
+Publication and deployment continue through their separately approved workflows.
 
 Focused validation must prove the pinned size-35-through-80 British/shared source
 profile, baseline carry-forward, duplicate exclusion, complete exactly-once catalogue
@@ -301,8 +302,8 @@ no statistical distribution test, phrase sample, semantic-distribution report, o
 candidate-form report is required.
 
 Completing a review tranche changes only the source-controlled register and curation
-data. It never builds or publishes a shard, changes the manifest, stages or commits Git
-state, or triggers deployment. A separately approved publication may incorporate
+data and the required exact-path local Git checkpoints. Shard publication, manifest
+changes and deployment require their separate approved workflows. A separately approved publication may incorporate
 accepted candidates from one or more completed tranches into a new cumulative immutable
 shard. Issue #245 publishes its approved noun baseline and semantic-gap outcome together
 with the reviewed adjective replacement; later completed tranches may accumulate until

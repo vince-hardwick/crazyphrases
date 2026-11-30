@@ -1768,9 +1768,12 @@ automatic single-band suggestion from the least-represented accepted Noun Semant
 Band/Commonness Grade cells, provisionally updating cell counts and using canonical text
 to resolve ties. Semantically unresolved candidates remain for the later catalogue
 programme. If the reviewed result is not yet materially broad enough for operator
-approval, the system repeats the same rule against the updated accepted baseline. After
-the #245 tranche work, every remaining Source Catalogue candidate must eventually enter
-a finite automatically assembled review tranche. A source-controlled Noun Review
+approval, the system repeats the same rule against the updated accepted baseline. Once
+no candidates qualify for semantic-gap selection, preparation automatically assigns all
+remaining Source Catalogue candidates to finite catalogue tranches, including candidates
+with unresolved semantic suggestions. Queue preparation may proceed before final
+allowlist approval. Suggestions organise the queue; the reviewer still decides each
+candidate. Final allowlist approval remains required before publication. A source-controlled Noun Review
 Register defines those tranches and records their progress, while unreviewed later
 tranches remain outside the #245 completion condition.
 

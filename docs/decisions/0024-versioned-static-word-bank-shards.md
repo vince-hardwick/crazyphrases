@@ -205,6 +205,15 @@ When a grade lane is exhausted, rotation continues through the remaining lanes.
 Commonness and semantic suggestions organise review order only and never become the
 operator's final decisions.
 
+Queue preparation is independent of final allowlist approval. When semantic-gap
+selection is exhausted, the writable workbench automatically fixes all remaining
+catalogue tranches, including the unresolved-suggestion bucket. It checkpoints their
+rosters and matching Register before review can start. Repeated preparation reuses
+the registered queue. After all catalogue tranches are complete, preparation reports
+catalogue completion rather than attempting an empty successor. Final allowlist
+approval is still required for publication. This allows every admitted candidate
+to reach researched review even when the semantic reference cannot suggest one band.
+
 Noun review tranches use the lifecycle states `planned`, `active`, and `complete`, with
 no more than one active tranche. A planned tranche has a fixed roster but no review in
 progress; an active tranche permits validated partial saves; and completion requires

@@ -205,6 +205,15 @@ When a grade lane is exhausted, rotation continues through the remaining lanes.
 Commonness and semantic suggestions organise review order only and never become the
 operator's final decisions.
 
+Queue preparation is independent of final allowlist approval. When semantic-gap
+selection is exhausted, the writable workbench automatically fixes all remaining
+catalogue tranches, including the unresolved-suggestion bucket. It checkpoints their
+rosters and matching Register before review can start. Repeated preparation reuses
+the registered queue. After all catalogue tranches are complete, preparation reports
+catalogue completion rather than attempting an empty successor. Final allowlist
+approval is still required for publication. This allows every admitted candidate
+to reach researched review even when the semantic reference cannot suggest one band.
+
 Noun review tranches use the lifecycle states `planned`, `active`, and `complete`, with
 no more than one active tranche. A planned tranche has a fixed roster but no review in
 progress; an active tranche permits validated partial saves; and completion requires
@@ -274,10 +283,11 @@ Every successful **Save & Next** persists valid progress to the working tree, an
 partial progress may be committed externally at any time. Completing or recompleting a
 tranche creates a required local Git checkpoint for that tranche file and the matching
 register-index state. **Start next tranche** remains unavailable until those exact files
-are committed on the current branch. The workbench may read and display their Git state
-but cannot stage or commit them, and unrelated working-tree changes do not affect this
-gate. A commit checkpoint does not imply push, pull request, shard publication, or
-deployment.
+are committed on the current branch. The writable workbench creates these checkpoints
+using only the completed tranche, planned queue files and matching Register index.
+It preserves unrelated staged and unstaged changes. These exact-path local checkpoints
+are also used when preparing the remaining catalogue before final allowlist approval.
+Publication and deployment continue through their separately approved workflows.
 
 Focused validation must prove the pinned size-35-through-80 British/shared source
 profile, baseline carry-forward, duplicate exclusion, complete exactly-once catalogue
@@ -292,8 +302,8 @@ no statistical distribution test, phrase sample, semantic-distribution report, o
 candidate-form report is required.
 
 Completing a review tranche changes only the source-controlled register and curation
-data. It never builds or publishes a shard, changes the manifest, stages or commits Git
-state, or triggers deployment. A separately approved publication may incorporate
+data and the required exact-path local Git checkpoints. Shard publication, manifest
+changes and deployment require their separate approved workflows. A separately approved publication may incorporate
 accepted candidates from one or more completed tranches into a new cumulative immutable
 shard. Issue #245 publishes its approved noun baseline and semantic-gap outcome together
 with the reviewed adjective replacement; later completed tranches may accumulate until

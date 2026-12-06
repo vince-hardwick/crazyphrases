@@ -1835,7 +1835,13 @@ origin or referent alone does not establish ineligibility. Read dictionary regio
 labels and variant notes as well as headings. Conflicting, US-only, dated,
 specialist or generic lexical evidence requires corroborating contemporary British
 contexts; a section heading or isolated occurrence cannot settle a conflict.
-Failure to find usage leaves the proposal unresolved rather than proving false.
+An explicit US-only dictionary label is sufficient to mark UK-English eligibility
+false and Reject the candidate when focused checks find no corroborating contemporary
+British usage of the exact spelling and noun meaning. Record the dictionary label,
+checks and regional rejection rationale in the research. Overseas origin alone,
+an American-dictionary section heading or missing usage evidence without an explicit
+regional restriction is not sufficient. Otherwise, failure to find usage leaves the
+proposal unresolved rather than proving false.
 When focused research supports Reject independently of UK eligibility, the
 reviewer may explicitly retain unresolved UK eligibility on that rejected row.
 The saved value is `null`, distinct from false or an omitted decision. The

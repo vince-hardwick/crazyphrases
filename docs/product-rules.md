@@ -1832,16 +1832,17 @@ unresolved, and false is independent of Accept/Reject.
 UK-English eligibility applies to the exact spelling and noun meaning under the
 existing domain definition, including shared and borrowed vocabulary. Overseas
 origin or referent alone does not establish ineligibility. Read dictionary regional
-labels and variant notes as well as headings. Conflicting, US-only, dated,
+labels and variant notes as well as headings. Conflicting, regional, dated,
 specialist or generic lexical evidence requires corroborating contemporary British
 contexts; a section heading or isolated occurrence cannot settle a conflict.
-An explicit US-only dictionary label is sufficient to mark UK-English eligibility
-false and Reject the candidate when focused checks find no corroborating contemporary
-British usage of the exact spelling and noun meaning. Record the dictionary label,
-checks and regional rejection rationale in the research. Overseas origin alone,
-an American-dictionary section heading or missing usage evidence without an explicit
-regional restriction is not sufficient. Otherwise, failure to find usage leaves the
-proposal unresolved rather than proving false.
+Reject a non-UK word when focused checks find no corroborating contemporary British
+usage of its exact spelling and noun meaning, marking UK-English eligibility false.
+This applies to any non-UK usage, including regional vocabulary and spelling variants;
+it is not limited to US-only dictionary labels. Record the evidence for non-UK usage,
+the British-usage checks and the regional rejection rationale in the research.
+Overseas origin or referent alone, or an American-dictionary section heading alone,
+does not establish that a word is non-UK. Where the word's regional status itself
+remains unknown, retain that uncertainty rather than inventing a regional judgement.
 When focused research supports Reject independently of UK eligibility, the
 reviewer may explicitly retain unresolved UK eligibility on that rejected row.
 The saved value is `null`, distinct from false or an omitted decision. The

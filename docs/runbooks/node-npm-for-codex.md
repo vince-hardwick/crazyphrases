@@ -57,50 +57,17 @@ verification to make deployment pass. The check detects and blocks an unsafe
 runner; it does not patch GitHub's managed executable. Availability of the
 external incident test hosts is therefore a deliberate dependency of CI.
 
-### Temporary owner-approved recovery exception (2026-10-22)
+### Runner recovery
 
-CI was re-enabled on 13 November at the owner's request. The runner security
-step passed without an override in run `43430396478`. Ordinary pull requests
-now use the full guard; they no longer automatically request the historical
-recovery exception. Previously that request also reached unrelated owner PRs,
-which the guard correctly refused because they were outside its allowlist.
-Manual recovery inputs retain their existing restricted scope; enabling CI
-does not enable any deployment workflow or grant a new bypass.
+Every run must pass the runner version and certificate checks. The temporary
+unpatched-runner exception has been removed now that the normal checks pass.
+If a provider runtime or trust-store regression blocks a job, retain the failed
+run log and resolve that problem before retrying. Manual dispatch runs the same
+checks as automatic CI; it provides no security override.
 
-The repository owner explicitly authorised a temporary exception because the
-GitHub-hosted runner's bundled Node 24.21.0 failed this guard and the runner
-provider patch was not yet confirmed. The owner-approved pull-request checks
-are limited to CI on PR #255 (`codex/runner-security-checks`), PR #256
-(`codex/hosting-security-hardening`), and PR #257
-(`codex/recovered-stash-publication-20261023`). For those exact PR numbers and
-head refs, CI previously requested the exception when both `GITHUB_ACTOR` and
-`GITHUB_TRIGGERING_ACTOR` were `vince-hardwick`. The workflow guard checks both
-the PR merge ref and source branch so another pull request cannot inherit it.
-
-As a temporary exception to ADR 0009's feature-branch push checks, CI does not
-run a second `push` check for those three branches; their PR checks are the
-required review path. Other branch pushes retain the ordinary runner guard.
-
-All other recovery runs are limited to manually dispatched workflows with
-`allow_unpatched_runner: true`. The guard accepts them only when both
-`GITHUB_ACTOR` and `GITHUB_TRIGGERING_ACTOR` are `vince-hardwick`, the event is
-`workflow_dispatch`, and the workflow/ref pair is one of the following:
-
-- CI on `codex/runner-security-checks`, `codex/hosting-security-hardening`, or
-  `main`;
-- Deploy dev on `codex/hosting-security-hardening` or, for this approved run,
-  `codex/recovered-stash-publication-20261023`;
-- Promote website or FTPS preflight on `main`.
-
-Noun-review branches, non-owner PR attempts, and every other workflow/ref/event
-pair remain blocked. The exception skips the runner version and certificate
-probes; it is a temporary recovery measure, not evidence that the runner is
-safe. Preserve this guard, its workflow/ref restrictions, and the normal
-environment approval and test gates. The workflows were disabled again after
-that recovery work while awaiting provider confirmation. The owner's subsequent
-13 November instruction re-enabled CI, with the compliant runner verified as
-described above; deployment workflows remain disabled. Remove the remaining
-manual exception only after confirming that recovery work no longer depends on it.
+Deployment workflows retain their separate enablement and GitHub Environment
+approval requirements. Passing the runner check authorises neither enabling
+a deployment workflow nor approving a deployment.
 
 The check covers the workflow runner only. Hosting services, Cloudflare and
 other clients have separate runtimes and trust stores that need their own
